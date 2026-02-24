@@ -1,0 +1,31 @@
+services:
+  # ---------------------------------------------------------------------------
+  # Backend: Python Web Service
+  # ---------------------------------------------------------------------------
+  - type: web
+    name: tokenscope-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api:app --host 0.0.0.0 --port 8000
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: ALLOWED_ORIGINS
+        value: "https://tokenscope.onrender.com" # Update this after frontend deployment
+    healthCheckPath: /health
+
+  # ---------------------------------------------------------------------------
+  # Frontend: Static Site
+  # ---------------------------------------------------------------------------
+  - type: static
+    name: tokenscope
+    runtime: node
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: "https://tokenscope-api.onrender.com/api" # Point to the backend service
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
