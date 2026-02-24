@@ -14,14 +14,13 @@ services:
         value: "https://tokenscope.onrender.com" # Update this after frontend deployment
     healthCheckPath: /health
 
-  # ---------------------------------------------------------------------------
-  # Frontend: Static Site
-  # ---------------------------------------------------------------------------
-  - type: static
-    name: tokenscope
-    runtime: node
+# ---------------------------------------------------------------------------
+# Frontend: Static Site
+# ---------------------------------------------------------------------------
+staticSites:
+  - name: tokenscope
     buildCommand: cd frontend && npm install && npm run build
-    staticPublishPath: frontend/dist
+    publishPath: frontend/dist
     envVars:
       - key: VITE_API_BASE_URL
         value: "https://tokenscope-api.onrender.com/api" # Point to the backend service
